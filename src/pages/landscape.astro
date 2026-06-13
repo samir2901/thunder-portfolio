@@ -1,0 +1,52 @@
+---
+import { Image } from 'astro:assets';
+import Navigation from '../components/Navigation.astro';
+
+// Adjust the filename to exactly match your landscape image
+import landscapeOne from '../assets/landscape/DSC04439.jpg';
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>My Photography | Landscapes</title>
+  </head>
+  <body>
+    <header>
+      <h1>Landscapes</h1>
+      <Navigation/>
+    </header>
+
+    <main class="single-focus">
+      <div class="photo">
+        <Image src={landscapeOne} alt="Landscape photography" />
+      </div>
+    </main>
+  </body>
+</html>
+
+<style>
+  /* Paste the EXACT same CSS block from your index.astro file here for now */
+  body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    margin: 0;
+    padding: 2rem;
+    background-color: #121212; /* The new dark background */
+    color: #e0e0e0; /* The new light body text */
+  }
+
+  .page-title {
+    text-align: center;
+    font-weight: 300;
+    letter-spacing: 0.1rem;
+    text-transform: uppercase;
+    font-size: 1.5rem;
+    margin-bottom: 3rem;
+    color: #ffffff; /* Makes the page titles pop in pure white */
+  }
+  header { text-align: center; margin-bottom: 4rem; margin-top: 2rem; }
+  header h1 { font-weight: 300; letter-spacing: 0.1rem; text-transform: uppercase; font-size: 1.5rem; margin-bottom: 1rem; }
+  .single-focus { max-width: 1200px; margin: 0 auto; }
+  .photo img { width: 100%; height: auto; display: block; object-fit: cover; }
+</style>

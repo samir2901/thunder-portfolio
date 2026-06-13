@@ -1,0 +1,95 @@
+---
+import { Image } from 'astro:assets';
+import Navigation from '../components/Navigation.astro';
+
+// Adjust these filenames to match your bird images
+import bird1 from '../assets/wildlife/DSC04504.jpg';
+import bird2 from '../assets/wildlife/DSC04554.jpg';
+import bird3 from '../assets/wildlife/DSC04583.jpg';
+//import bird4 from '../assets/wildlife/bird-4.jpg';
+//import bird5 from '../assets/wildlife/bird-5.jpg'; // Remove if you only have 4
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>My Photography | Wildlife</title>
+  </head>
+  <body>
+    <header>
+      <h1>Wildlife</h1>
+      <Navigation/>
+    </header>
+
+    <main class="asymmetrical-gallery">
+      <div class="photo hero">
+        <Image src={bird1} alt="Bird photography hero" />
+      </div>
+      
+      <div class="photo">
+        <Image src={bird2} alt="Bird photography 2" />
+      </div>
+      <div class="photo">
+        <Image src={bird3} alt="Bird photography 3" />
+      </div>
+
+      <!--div class="photo hero">
+        <Image src={bird4} alt="Bird photography 4" />
+      </div>
+
+      <div class="photo">
+        <Image src={bird5} alt="Bird photography 5" />
+      </div-->
+    </main>
+  </body>
+</html>
+
+<style>
+  /* Paste the same header CSS as the other files */
+  body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    margin: 0;
+    padding: 2rem;
+    background-color: #121212; /* The new dark background */
+    color: #e0e0e0; /* The new light body text */
+  }
+
+  .page-title {
+    text-align: center;
+    font-weight: 300;
+    letter-spacing: 0.1rem;
+    text-transform: uppercase;
+    font-size: 1.5rem;
+    margin-bottom: 3rem;
+    color: #ffffff; /* Makes the page titles pop in pure white */
+  }
+  header { text-align: center; margin-bottom: 4rem; margin-top: 2rem; }
+  header h1 { font-weight: 300; letter-spacing: 0.1rem; text-transform: uppercase; font-size: 1.5rem; margin-bottom: 1rem; }  
+
+  /* Asymmetrical Grid Styles */
+  .asymmetrical-gallery {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .hero {
+    grid-column: 1 / -1; 
+  }
+
+  .photo img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+  }
+
+  @media (max-width: 768px) {
+    .asymmetrical-gallery {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
