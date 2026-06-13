@@ -1,0 +1,48 @@
+---
+// src/components/Footer.astro
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="footer-content">
+    <p>&copy; {currentYear} Samiruddin Thunder. All rights reserved.</p>
+    
+    <nav class="footer-nav">
+      <a href="https://instagram.com/_sam_thunder_" target="_blank" rel="noopener noreferrer">Instagram</a>
+    </nav>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: 6rem; /* Pushes the footer well below your gallery */
+    padding: 3rem 0 2rem 0;
+    text-align: center;
+    border-top: 1px solid #222222; /* Adds a very subtle line to separate it from the main content */
+  }
+
+  .site-footer p {
+    color: #888888; /* Muted gray text, just like the reference image */
+    font-size: 0.85rem;
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.05rem;
+  }
+
+  .footer-nav {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+  }
+
+  .footer-nav a {
+    text-decoration: none;
+    color: #e0e0e0;
+    font-size: 0.9rem;
+    letter-spacing: 0.05rem;
+    transition: color 0.3s ease;
+  }
+
+  .footer-nav a:hover {
+    color: #ffffff;
+  }
+</style>
